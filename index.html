@@ -707,10 +707,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <h2 id="exit-title">Before you go: the <span data-promo-label>Launch sale</span> is still on.</h2>
       <p data-promo-why style="color: var(--muted); font-size: 1.15rem">the books are new, and so is this price.</p>
       <p>Both ebooks (PDF + EPUB, instant download) for <strong data-price="bundle">$34</strong> instead of <s data-ref="bundle">$48</s>.</p>
-      <span class="timer light" data-countdown><span data-d>--d</span><span data-h>--h</span><span data-m>--m</span><span data-s>--s</span></span>
+      <span class="timer light countdown-only" data-countdown><span data-d>--d</span><span data-h>--h</span><span data-m>--m</span><span data-s>--s</span></span>
       <a class="btn btn-buy btn-block" data-buy="bundle" href="#books">Get the bundle for <span data-price="bundle">$34</span></a>
       <p style="font-size: 1.1rem; color: var(--muted)"><span data-guarantee-days>30</span>-day money back. You keep the books.</p>
-      <button class="nothanks" type="button" data-close>No thanks, I'll pay full price later</button>
+      <button class="nothanks" type="button" data-close>No thanks<span class="countdown-only">, I'll pay full price later</span></button>
     </div>
   </div>
 </div>
@@ -918,6 +918,7 @@ var CONFIG = {
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
+    if (END === Infinity) return; // a price with no end date has no countdown
     var left = PROMO ? Math.max(0, END - Date.now()) : 0;
     var d = Math.floor(left / 86400000), h = Math.floor(left / 3600000) % 24,
         m = Math.floor(left / 60000) % 60, s = Math.floor(left / 1000) % 60;
